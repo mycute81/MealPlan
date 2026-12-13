@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 상태바·내비게이션 바는 식단표 종이색(#FAF3E6)에 맞추고, 다크 모드에서는 어두운 종이색을 씁니다. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mealplan_window</item>
+        <item name="android:statusBarColor">@color/mealplan_window</item>
+    </style>
+</resources>
