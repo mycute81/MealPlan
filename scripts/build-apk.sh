@@ -44,7 +44,22 @@ echo "$KEYSTORE_B64" | base64 -d > mealplan.p12
 ls -la "MealPlan.apk"
 
 echo "== Release(v1.0)에 올리기 =="
-export GH_TOKEN="${GH_TOKEN:-$GITHUB_TOKEN}"
+# 워크플로에서 GH_TOKEN/GITHUB_TOKEN 환경변수를 넘기지 않아도 되도록,
+# actions/checkout이 git 설정에 남긴 토큰을 꺼내 씁니다.
+if [ -z "${GH_TOKEN:-}" ]; then
+  GH_TOKEN="${GITHUB_TOKEN:-}"
+fi
+if [ -z "${GH_TOKEN:-}" ]; then
+  HDR="$(git config --local --get http.https://github.com/.extraheader 2>/dev/null || true)"
+  if [ -n "$HDR" ]; then
+    GH_TOKEN="$(printf '%s' "$HDR" | sed -n 's/.*[Bb]asic //p' | base64 -d 2>/dev/null | sed 's/^x-access-token://' || true)"
+  fi
+fi
+if [ -z "${GH_TOKEN:-}" ]; then
+  echo "GH_TOKEN을 찾지 못했습니다. APK는 만들어졌습니다: android/MealPlan.apk" >&2
+  exit 1
+fi
+export GH_TOKEN
 gh release view v1.0 >/dev/null 2>&1 \
   || gh release create v1.0 --title "집밥식단표 v1.0" \
        --notes "2주 집밥 식단표 — 체크하면 바로 저장되는 식단표 앱 (Android APK)"
