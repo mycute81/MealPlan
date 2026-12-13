@@ -7,9 +7,9 @@
 
 ## 구성
 
-- `index.html` — 식단표 화면 전체(그대로 열면 바로 동작하는 한 파일 웹앱)
+- `index.html` — 식단표 화면 전체(그대로 열면 바로 동작하는 한 파일 웹앱). **이 파일만 고치면 됩니다** — 빌드할 때 앱 안(`android/app/src/main/assets/index.html`)으로 자동 복사됩니다.
 - `android/` — 위 화면을 WebView로 띄우는 안드로이드 앱 (`com.mycute81.mealplan`, 앱 이름 `집밥식단표`)
-- `.github/workflows/build-apk.yml` — 푸시하면 APK를 빌드·서명해 Releases(v1.0)에 올립니다.
+- `scripts/build-apk.sh` + `.github/workflows/build-apk.yml` — 푸시하면 APK를 빌드·서명해 Releases(v1.0)에 올립니다.
 
 ## APK 설치
 

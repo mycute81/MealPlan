@@ -16,6 +16,8 @@ echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
 ls "${ANDROID_HOME:-/nonexistent}/platforms" || true
 
 echo "== 버전 올리기 (versionCode = 실행 번호) =="
+# 루트 index.html 한 파일만 고치면 되도록, 앱에 들어가는 사본을 빌드 때 맞춰 줍니다.
+cp "$ROOT/index.html" "$ROOT/android/app/src/main/assets/index.html"
 cd android
 sed -i "s/versionCode [0-9]*/versionCode ${GITHUB_RUN_NUMBER:-1}/" app/build.gradle
 sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${GITHUB_RUN_NUMBER:-1}\"/" app/build.gradle
