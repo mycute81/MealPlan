@@ -1,3 +1,5 @@
 keystore/
 *.b64
 icon*preview*.png
+build-apk.workflow.yml
+build-apk.yml.bak
