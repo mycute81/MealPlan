@@ -178,6 +178,12 @@
     .tab[aria-selected="true"]{color:#2A1A14}
   }
 
+  .tab-intro{
+    margin:2px 2px 10px;
+    font-size:12px; color:var(--muted); line-height:1.6;
+    word-break:keep-all;
+  }
+
   /* ── day separators / list ───────────── */
   .list{display:grid; gap:9px; margin-top:2px}
   .day{display:grid; gap:9px; margin-top:14px}
@@ -287,6 +293,22 @@
     border:1px solid var(--sage);
     border-radius:999px;
     padding:2px 8px 2px 6px;
+  }
+  .plan-tag{
+    display:inline-flex; align-items:center; gap:3px;
+    word-break:keep-all; line-height:1.45;
+    margin-top:7px;
+    font-size:10.5px; font-weight:600;
+    color:var(--terra-ink);
+    background:var(--terra-soft);
+    border:1px dashed var(--terra);
+    border-radius:999px;
+    padding:2px 8px;
+  }
+  .plan-note{
+    margin:0;
+    font-size:12.8px; line-height:1.58; color:var(--ink);
+    word-break:keep-all;
   }
   .check{
     flex:0 0 auto;
@@ -539,9 +561,9 @@
     <div class="tape"></div>
     <div class="cover-row">
       <div style="min-width:0">
-        <p class="kicker">2026. 12. 14 — 12. 27</p>
+        <p class="kicker">2026. 12. 14 — 12. 31</p>
         <h1>2주 집밥 식단표</h1>
-        <p class="sub">냉장고 비우는 15끼 · 3~4인분 레시피</p>
+        <p class="sub">냉장고 비우는 17끼 · 3~4인분 레시피</p>
       </div>
       <div class="bowl" aria-hidden="true">🍱</div>
     </div>
@@ -558,7 +580,7 @@
     <div>
       <div class="prog-head">
         <span>🍚 끼니 완료</span>
-        <b><span id="mealDone">0</span> / <span id="mealTotal">15</span> <span>끼</span></b>
+        <b><span id="mealDone">0</span> / <span id="mealTotal">17</span> <span>끼</span></b>
       </div>
       <div class="bar"><i id="mealBar" class="meal"></i></div>
     </div>
@@ -566,28 +588,37 @@
   </section>
 
   <div class="tabs" role="tablist" aria-label="식단 구역">
-    <button class="tab" role="tab" id="tab-w1" aria-controls="panel-w1" aria-selected="true" data-panel="panel-w1">
-      <span>1주차</span><span class="t-date">12/14~20</span>
+    <button class="tab" role="tab" id="tab-w1" aria-controls="panel-w1" aria-selected="false" data-panel="panel-w1">
+      <span>1주차</span><span class="t-date">12/14~19</span>
     </button>
     <button class="tab" role="tab" id="tab-w2" aria-controls="panel-w2" aria-selected="false" data-panel="panel-w2">
       <span>2주차</span><span class="t-date">12/21~27</span>
+    </button>
+    <button class="tab" role="tab" id="tab-w3" aria-controls="panel-w3" aria-selected="true" data-panel="panel-w3">
+      <span>3주차</span><span class="t-date">12/26~31</span>
     </button>
     <button class="tab" role="tab" id="tab-pantry" aria-controls="panel-pantry" aria-selected="false" data-panel="panel-pantry">
       <span>냉장고 비우기</span><span class="t-date" id="tabPantryCount">28종</span>
     </button>
   </div>
 
-  <section id="panel-w1" role="tabpanel" aria-labelledby="tab-w1">
+  <section id="panel-w1" role="tabpanel" aria-labelledby="tab-w1" class="hidden">
     <div class="list" id="list-w1"></div>
   </section>
 
   <section id="panel-w2" role="tabpanel" aria-labelledby="tab-w2" class="hidden">
+    <p class="tab-intro">이미 해 드신 3끼예요. 12/27(일) 저녁 만두전골은 미리 드셔서 완료로 남아 있고, 남은 일정은 ‘3주차 12/26~31’ 탭에 새로 담았어요.</p>
     <div class="list" id="list-w2"></div>
+  </section>
+
+  <section id="panel-w3" role="tabpanel" aria-labelledby="tab-w3">
+    <p class="tab-intro">12/26(토)~12/31(목) 새 일정이에요. 12/26은 육개장·중국음식 예정이고, 12/27 저녁에는 원래 12/26 예정이던 돼지사태 수육을 옮겨 담았어요.</p>
+    <div class="list" id="list-w3"></div>
   </section>
 
   <section id="panel-pantry" role="tabpanel" aria-labelledby="tab-pantry" class="hidden">
     <p class="pantry-intro">먹은 만큼 체크하면 <b>식자재 소진</b>이 올라가요. 같은 재료가 여러 끼에 나눠 쓰이니, 다 쓴 뒤에 체크해도 좋아요.</p>
-    <p class="pantry-note">오른쪽 작은 숫자는 이번 2주 동안 그 재료가 쓰이는 끼니 수예요.</p>
+    <p class="pantry-note">오른쪽 작은 숫자는 이번 식단(12/14~31) 동안 그 재료가 쓰이는 끼니 수예요.</p>
     <div id="pantryBody"></div>
   </section>
 
@@ -1094,11 +1125,359 @@ const MEALS = [
   "dietRecipe": null
  },
  {
-  "id": "m1221d",
-  "date": "12/21",
-  "day": "월",
+  "id": "m1222d",
+  "date": "12/22",
+  "day": "화",
   "meal": "저녁",
   "week": 2,
+  "time": "약 15분",
+  "dietTime": "3분",
+  "family": "닭갈비 & 양배추·알배기 볶음",
+  "tags": [
+   "닭갈비",
+   "양배추",
+   "알배기",
+   "양파"
+  ],
+  "diet": "단백질 쉐이크 + 삶은 계란 1개",
+  "ing": [
+   [
+    "닭갈비",
+    "600g"
+   ],
+   [
+    "양배추",
+    "5장"
+   ],
+   [
+    "알배기",
+    "5장"
+   ],
+   [
+    "양파",
+    "1개"
+   ]
+  ],
+  "sauceTitle": "닭갈비 양념 · 황금비율",
+  "ratio": [
+   "고추장 2 : 간장 1 : 설탕 1 : 고춧가루 1 : 다진마늘 1 (큰술)",
+   "참기름 1큰술 · 물 100ml",
+   "※ 냉동 닭갈비에 양념이 되어 있으면 고추장·설탕은 절반만"
+  ],
+  "steps": [
+   "냉동 닭갈비는 전자레인지 해동 3분(또는 미지근한 물 10분). 채소는 한입 크기로 썰어요.",
+   "팬에 닭갈비 + 물 100ml, 뚜껑 덮고 5분 익혀요.",
+   "양념(고추장·간장·설탕·고춧가루·다진마늘)을 풀어 2분 볶아요.",
+   "양배추·알배기·양파를 넣고 3분 볶아 참기름을 둘러요."
+  ],
+  "tip": "양배추는 마지막에 넣어야 아삭해요. 양념이 세면 양배추를 더 넣어 간을 잡아요.",
+  "dietRecipe": "쉐이크 1회(물 300ml) + 계란 1개(물 반 컵, 전자레인지 1분 30초). 볶은 양배추만 살짝."
+ },
+ {
+  "id": "m1225d",
+  "date": "12/25",
+  "day": "금",
+  "meal": "저녁",
+  "week": 2,
+  "time": "약 15분",
+  "dietTime": "5분",
+  "family": "항정살 구이 · 상추·양파절임",
+  "tags": [
+   "항정살",
+   "상추",
+   "양파",
+   "순두부",
+   "양배추"
+  ],
+  "diet": "맑은 순두부탕 + 양배추찜",
+  "ing": [
+   [
+    "항정살",
+    "400g"
+   ],
+   [
+    "상추",
+    "10장"
+   ],
+   [
+    "양파",
+    "1개"
+   ],
+   [
+    "순두부",
+    "1봉"
+   ],
+   [
+    "양배추",
+    "4장"
+   ]
+  ],
+  "sauceTitle": "양파절임 · 황금비율",
+  "ratio": [
+   "간장 2 : 식초 2 : 설탕 1 : 물 2 (큰술)",
+   "항정살 — 소금 1/3작은술 · 후추",
+   "※ 순두부탕 — 물 500ml : 다진마늘 1작은술 : 소금 1/2작은술"
+  ],
+  "steps": [
+   "항정살은 물기를 닦고 소금·후추만 뿌려요.",
+   "중강불 팬에 앞뒤 3분씩. (에어프라이어 200℃ 10분도 좋아요)",
+   "양파는 절임 양념에 5분, 상추는 씻어 두세요.",
+   "순두부탕은 물 500ml + 순두부 + 다진마늘 3분. 양배추는 전자레인지 3분 찜."
+  ],
+  "tip": "항정살은 두껍게 썰어야 겉바속촉. 양파는 5분만 절여야 아삭해요.",
+  "dietRecipe": "순두부 1/2봉 + 물 300ml + 다진마늘·소금을 3분 끓여 담고, 양배추는 전자레인지 3분 쪄서 곁들여요."
+ },
+ {
+  "id": "m1227d",
+  "date": "12/27",
+  "day": "일",
+  "meal": "저녁",
+  "week": 2,
+  "time": "약 15분",
+  "dietTime": "3분",
+  "family": "냉장고 비우기 만두전골",
+  "tags": [
+   "만두",
+   "두부",
+   "알배기",
+   "양배추",
+   "양파",
+   "무"
+  ],
+  "diet": "단백질 쉐이크",
+  "ing": [
+   [
+    "만두",
+    "12개"
+   ],
+   [
+    "두부",
+    "1/2모"
+   ],
+   [
+    "알배기",
+    "4장"
+   ],
+   [
+    "양배추",
+    "3장"
+   ],
+   [
+    "양파",
+    "1/2개"
+   ],
+   [
+    "무",
+    "100g"
+   ]
+  ],
+  "sauceTitle": "전골 양념 · 황금비율",
+  "ratio": [
+   "고춧가루 2 : 간장 2 : 다진마늘 1 : 설탕 0.5 (큰술)",
+   "물 700ml · 맑게 먹을 땐 고춧가루 빼고 국간장 1.5큰술",
+   "※ 마지막에 참기름 1작은술 · 후추"
+  ],
+  "steps": [
+   "무는 0.5cm로 얇게 썰고 양배추·알배기·양파는 한입 크기, 두부는 1cm로 썰어요.",
+   "냄비 바닥에 무 → 양배추 → 알배기 → 양파 → 두부 순으로 깔고 만두 12개를 위에 올려요.",
+   "양념(고춧가루 2·간장 2·다진마늘 1·설탕 0.5)을 물 700ml에 풀어 붓고 뚜껑 덮어 중불 10분 보글보글 끓여요.",
+   "만두 속이 투명해지면 참기름·후추로 마무리해요. 국물이 졸면 물을 조금 더 넣어요."
+  ],
+  "tip": "채소를 바닥에 깔아야 눌어붙지 않고 단맛이 국물에 배요. 맑은 국물을 원하면 고춧가루를 빼고 국간장만 넣어요.",
+  "dietRecipe": "쉐이크 1회(물 300ml). 전골은 만두 2개와 두부·채소만 건져 먹고 국물은 조금만 곁들여요."
+ },
+ {
+  "id": "m1226l",
+  "date": "12/26",
+  "day": "토",
+  "meal": "점심",
+  "week": 3,
+  "planned": true,
+  "family": "육개장",
+  "note": "12/26(토) 점심은 육개장으로 예정되어 있어요. 레시피는 따로 없고, 드신 뒤 체크해 두시면 돼요."
+ },
+ {
+  "id": "m1226d",
+  "date": "12/26",
+  "day": "토",
+  "meal": "저녁",
+  "week": 3,
+  "planned": true,
+  "family": "중국음식",
+  "note": "12/26(토) 저녁은 중국음식(외식·배달) 예정이에요. 레시피는 따로 없고, 드신 뒤 체크해 두시면 돼요."
+ },
+ {
+  "id": "m1227l",
+  "date": "12/27",
+  "day": "일",
+  "meal": "점심",
+  "week": 3,
+  "time": "약 10분",
+  "dietTime": null,
+  "family": "명란 시오콘부 계란볶음밥",
+  "tags": [
+   "명란젓갈",
+   "시오콘부",
+   "계란",
+   "양파",
+   "양배추"
+  ],
+  "diet": null,
+  "ing": [
+   [
+    "밥",
+    "3공기"
+   ],
+   [
+    "명란젓갈",
+    "3큰술"
+   ],
+   [
+    "시오콘부",
+    "2큰술"
+   ],
+   [
+    "계란",
+    "3개"
+   ],
+   [
+    "양파",
+    "1/2개"
+   ],
+   [
+    "양배추",
+    "2장"
+   ]
+  ],
+  "sauceTitle": "볶음밥 간 · 황금비율",
+  "ratio": [
+   "식용유 2 : 참기름 1 (큰술) — 참기름은 마지막에",
+   "시오콘부 2큰술 · 간장 1작은술 · 후추",
+   "※ 시오콘부가 짠맛을 내니 간장은 1작은술만"
+  ],
+  "steps": [
+   "양파·양배추는 잘게 다지고, 시오콘부도 잘게 썰고, 명란은 알을 터뜨려요.",
+   "식용유 2큰술에 양파·양배추 2분 → 명란 2큰술 30초 볶아요.",
+   "밥 3공기를 넣고 1분 볶아 시오콘부·간장으로 간해요.",
+   "계란을 풀어 1분 볶고, 불 끄고 참기름·남은 명란을 올려요."
+  ],
+  "tip": "시오콘부는 잘게 다져야 밥알에 골고루 붙어요. 명란은 불 끈 뒤에 올려야 알갱이가 살아요.",
+  "dietRecipe": null
+ },
+ {
+  "id": "m1227s",
+  "date": "12/27",
+  "day": "일",
+  "meal": "저녁",
+  "week": 3,
+  "time": "약 25분",
+  "dietTime": "5분",
+  "family": "돼지사태 수육 · 알배기·상추쌈 · 양파절임",
+  "tags": [
+   "돼지사태",
+   "알배기",
+   "상추",
+   "양파",
+   "된장"
+  ],
+  "diet": "사태 수육 살코기 5~6점 + 알배기·상추쌈",
+  "ing": [
+   [
+    "돼지사태",
+    "800g"
+   ],
+   [
+    "알배기",
+    "6장"
+   ],
+   [
+    "상추",
+    "10장"
+   ],
+   [
+    "양파",
+    "2개"
+   ],
+   [
+    "된장",
+    "1큰술"
+   ]
+  ],
+  "sauceTitle": "양파절임 · 수육 삶기 황금비율",
+  "ratio": [
+   "양파절임 — 간장 2 : 식초 1.5 : 설탕 1 : 물 2 (큰술)",
+   "수육 삶기 — 물 1.5L : 된장 1 : 다진마늘 1 (큰술) · 통마늘·후추",
+   "※ 절임 양념은 만든 뒤 10분 두면 양파가 아삭하게 절여져요"
+  ],
+  "steps": [
+   "돼지사태는 한입보다 조금 큰 덩어리(4~5cm)로 썰어 끓는 물에 2분 데쳐 핏물을 빼요. (작게 썰수록 빨리 익어요)",
+   "냄비에 사태·물 1.5L·된장 1큰술·양파 반 개·다진마늘 1큰술(또는 통마늘)·후추를 넣고 중불에서 20~25분 삶아요.",
+   "그사이 양파 1.5개는 얇게 썰어 절임 양념(간장 2·식초 1.5·설탕 1·물 2)에 10분 절이고, 알배기·상추는 씻어 물기를 털어요.",
+   "사태는 젓가락이 쑥 들어가면 건져 한 김 식힌 뒤 얇게 썰어 쌈 채소·양파절임과 함께 내요."
+  ],
+  "tip": "사태는 결 반대로 얇게 썰어야 부드러워요. 삶은 육수는 기름만 걷어 두면 다음 날 국물 요리에 한두 국자 넣어 감칠맛을 내기 좋아요.",
+  "dietRecipe": "삶은 사태 중 기름기 적은 살코기만 5~6점 얇게 썰어 알배기·상추에 싸고, 양파절임은 살짝만 묻혀요. 쌈 채소는 넉넉히 챙기면 포만감이 좋아요."
+ },
+ {
+  "id": "m1228d",
+  "date": "12/28",
+  "day": "월",
+  "meal": "저녁",
+  "week": 3,
+  "time": "약 20분",
+  "dietTime": "5분",
+  "family": "한우 소고기뭇국 · 남은 수육 곁들이기",
+  "tags": [
+   "국거리한우",
+   "무",
+   "양파",
+   "두부",
+   "돼지사태"
+  ],
+  "diet": "뭇국 건더기 + 두부",
+  "ing": [
+   [
+    "국거리한우",
+    "200g"
+   ],
+   [
+    "무",
+    "200g"
+   ],
+   [
+    "양파",
+    "1/2개"
+   ],
+   [
+    "두부",
+    "1/2모"
+   ],
+   [
+    "남은 수육",
+    "1접시"
+   ]
+  ],
+  "sauceTitle": "뭇국 간 · 황금비율",
+  "ratio": [
+   "물 1L : 간장 2 : 다진마늘 1 (큰술)",
+   "참기름 1큰술 · 소금 1/2작은술 · 후추",
+   "※ 남은 수육 — 찜기에 3분 또는 전자레인지 2분 데우기"
+  ],
+  "steps": [
+   "냄비에 참기름 1큰술 + 고기 + 무(0.5cm)를 넣고 3분 볶아요.",
+   "물 1L를 붓고 센 불 10분, 거품을 걷어요.",
+   "간장·다진마늘·소금으로 간하고 양파·깍둑 썬 두부를 넣어 3분 더 끓여요.",
+   "남은 수육은 찜기에 3분(또는 전자레인지 2분) 데워 뭇국과 함께 곁들여요."
+  ],
+  "tip": "고기와 무를 먼저 볶아야 국물이 진해요. 간장은 마지막에 넣어야 고기 향이 살아요. 수육은 간이 배어 있어 그대로 데워 내면 돼요.",
+  "dietRecipe": "뭇국은 고기·무·양파 건더기 위주로 건져 담고 국물은 반만 부어요. 두부 반 모 중 4조각만 곁들이면 든든해요."
+ },
+ {
+  "id": "m1229d",
+  "date": "12/29",
+  "day": "화",
+  "meal": "저녁",
+  "week": 3,
   "time": "약 15분",
   "dietTime": "5분",
   "family": "청국장찌개 · 두부구이 · 낙지젓",
@@ -1159,60 +1538,11 @@ const MEALS = [
   "dietRecipe": "구운 두부 1/4모 + 상추 5장 + 양배추채에 시오콘부 1큰술·참기름 1작은술을 버무려 올려요. 드레싱을 만들 필요가 없어요."
  },
  {
-  "id": "m1222d",
-  "date": "12/22",
-  "day": "화",
-  "meal": "저녁",
-  "week": 2,
-  "time": "약 15분",
-  "dietTime": "3분",
-  "family": "닭갈비 & 양배추·알배기 볶음",
-  "tags": [
-   "닭갈비",
-   "양배추",
-   "알배기",
-   "양파"
-  ],
-  "diet": "단백질 쉐이크 + 삶은 계란 1개",
-  "ing": [
-   [
-    "닭갈비",
-    "600g"
-   ],
-   [
-    "양배추",
-    "5장"
-   ],
-   [
-    "알배기",
-    "5장"
-   ],
-   [
-    "양파",
-    "1개"
-   ]
-  ],
-  "sauceTitle": "닭갈비 양념 · 황금비율",
-  "ratio": [
-   "고추장 2 : 간장 1 : 설탕 1 : 고춧가루 1 : 다진마늘 1 (큰술)",
-   "참기름 1큰술 · 물 100ml",
-   "※ 냉동 닭갈비에 양념이 되어 있으면 고추장·설탕은 절반만"
-  ],
-  "steps": [
-   "냉동 닭갈비는 전자레인지 해동 3분(또는 미지근한 물 10분). 채소는 한입 크기로 썰어요.",
-   "팬에 닭갈비 + 물 100ml, 뚜껑 덮고 5분 익혀요.",
-   "양념(고추장·간장·설탕·고춧가루·다진마늘)을 풀어 2분 볶아요.",
-   "양배추·알배기·양파를 넣고 3분 볶아 참기름을 둘러요."
-  ],
-  "tip": "양배추는 마지막에 넣어야 아삭해요. 양념이 세면 양배추를 더 넣어 간을 잡아요.",
-  "dietRecipe": "쉐이크 1회(물 300ml) + 계란 1개(물 반 컵, 전자레인지 1분 30초). 볶은 양배추만 살짝."
- },
- {
-  "id": "m1223d",
-  "date": "12/23",
+  "id": "m1230d",
+  "date": "12/30",
   "day": "수",
   "meal": "저녁",
-  "week": 2,
+  "week": 3,
   "time": "약 12분",
   "dietTime": "3분",
   "family": "연어구이 · 시오콘부 양배추채",
@@ -1251,11 +1581,11 @@ const MEALS = [
   "dietRecipe": "쉐이크 1회(물 300ml) + 계란 1개(전자레인지 1분 30초). 연어 100g은 가족 몫에서 덜어 같이 구워요."
  },
  {
-  "id": "m1224d",
-  "date": "12/24",
+  "id": "m1231d",
+  "date": "12/31",
   "day": "목",
   "meal": "저녁",
-  "week": 2,
+  "week": 3,
   "time": "약 20분",
   "dietTime": "6분",
   "family": "미니관자 명란 오일파스타 · 양배추샐러드",
@@ -1317,285 +1647,6 @@ const MEALS = [
   ],
   "tip": "명란과 시오콘부는 불 끈 뒤에 넣어야 감칠맛이 살아요. 관자는 90초만 익혀야 부드러워요.",
   "dietRecipe": "양배추 3장 + 미니관자 100g을 식용유 1작은술·다진마늘·소금·후추로 센 불 2분, 불 끄고 시오콘부 1작은술. 면은 넣지 않아요."
- },
- {
-  "id": "m1225d",
-  "date": "12/25",
-  "day": "금",
-  "meal": "저녁",
-  "week": 2,
-  "time": "약 15분",
-  "dietTime": "5분",
-  "family": "항정살 구이 · 상추·양파절임",
-  "tags": [
-   "항정살",
-   "상추",
-   "양파",
-   "순두부",
-   "양배추"
-  ],
-  "diet": "맑은 순두부탕 + 양배추찜",
-  "ing": [
-   [
-    "항정살",
-    "400g"
-   ],
-   [
-    "상추",
-    "10장"
-   ],
-   [
-    "양파",
-    "1개"
-   ],
-   [
-    "순두부",
-    "1봉"
-   ],
-   [
-    "양배추",
-    "4장"
-   ]
-  ],
-  "sauceTitle": "양파절임 · 황금비율",
-  "ratio": [
-   "간장 2 : 식초 2 : 설탕 1 : 물 2 (큰술)",
-   "항정살 — 소금 1/3작은술 · 후추",
-   "※ 순두부탕 — 물 500ml : 다진마늘 1작은술 : 소금 1/2작은술"
-  ],
-  "steps": [
-   "항정살은 물기를 닦고 소금·후추만 뿌려요.",
-   "중강불 팬에 앞뒤 3분씩. (에어프라이어 200℃ 10분도 좋아요)",
-   "양파는 절임 양념에 5분, 상추는 씻어 두세요.",
-   "순두부탕은 물 500ml + 순두부 + 다진마늘 3분. 양배추는 전자레인지 3분 찜."
-  ],
-  "tip": "항정살은 두껍게 썰어야 겉바속촉. 양파는 5분만 절여야 아삭해요.",
-  "dietRecipe": "순두부 1/2봉 + 물 300ml + 다진마늘·소금을 3분 끓여 담고, 양배추는 전자레인지 3분 쪄서 곁들여요."
- },
- {
-  "id": "m1226l",
-  "date": "12/26",
-  "day": "토",
-  "meal": "점심",
-  "week": 2,
-  "time": "약 10분",
-  "dietTime": null,
-  "family": "명란 시오콘부 계란볶음밥",
-  "tags": [
-   "명란젓갈",
-   "시오콘부",
-   "계란",
-   "양파",
-   "양배추"
-  ],
-  "diet": null,
-  "ing": [
-   [
-    "밥",
-    "3공기"
-   ],
-   [
-    "명란젓갈",
-    "3큰술"
-   ],
-   [
-    "시오콘부",
-    "2큰술"
-   ],
-   [
-    "계란",
-    "3개"
-   ],
-   [
-    "양파",
-    "1/2개"
-   ],
-   [
-    "양배추",
-    "2장"
-   ]
-  ],
-  "sauceTitle": "볶음밥 간 · 황금비율",
-  "ratio": [
-   "식용유 2 : 참기름 1 (큰술) — 참기름은 마지막에",
-   "시오콘부 2큰술 · 간장 1작은술 · 후추",
-   "※ 시오콘부가 짠맛을 내니 간장은 1작은술만"
-  ],
-  "steps": [
-   "양파·양배추는 잘게 다지고, 시오콘부도 잘게 썰고, 명란은 알을 터뜨려요.",
-   "식용유 2큰술에 양파·양배추 2분 → 명란 2큰술 30초 볶아요.",
-   "밥 3공기를 넣고 1분 볶아 시오콘부·간장으로 간해요.",
-   "계란을 풀어 1분 볶고, 불 끄고 참기름·남은 명란을 올려요."
-  ],
-  "tip": "시오콘부는 잘게 다져야 밥알에 골고루 붙어요. 명란은 불 끈 뒤에 올려야 알갱이가 살아요.",
-  "dietRecipe": null
- },
- {
-  "id": "m1226d",
-  "date": "12/26",
-  "day": "토",
-  "meal": "저녁",
-  "week": 2,
-  "time": "약 25분",
-  "dietTime": "5분",
-  "family": "돼지사태 수육 · 알배기·상추쌈 · 양파절임",
-  "tags": [
-   "돼지사태",
-   "알배기",
-   "상추",
-   "양파",
-   "된장"
-  ],
-  "diet": "사태 수육 살코기(5~6점) + 알배기·상추쌈",
-  "ing": [
-   [
-    "돼지사태",
-    "800g"
-   ],
-   [
-    "알배기",
-    "6장"
-   ],
-   [
-    "상추",
-    "10장"
-   ],
-   [
-    "양파",
-    "2개"
-   ],
-   [
-    "된장",
-    "1큰술"
-   ]
-  ],
-  "sauceTitle": "양파절임 · 수육 삶기 황금비율",
-  "ratio": [
-   "양파절임 — 간장 2 : 식초 1.5 : 설탕 1 : 물 2 (큰술)",
-   "수육 삶기 — 물 1.5L : 된장 1 : 다진마늘 1 (큰술) · 통마늘·후추",
-   "※ 절임 양념은 만든 뒤 10분 두면 양파가 아삭하게 절여져요"
-  ],
-  "steps": [
-   "돼지사태는 한입보다 조금 큰 덩어리(4~5cm)로 썰어 끓는 물에 2분 데쳐 핏물을 빼요. (작게 썰수록 빨리 익어요)",
-   "냄비에 사태·물 1.5L·된장 1큰술·양파 반 개·다진마늘 1큰술(또는 통마늘)·후추를 넣고 중불에서 20~25분 삶아요.",
-   "그사이 양파 1.5개는 얇게 썰어 절임 양념(간장 2·식초 1.5·설탕 1·물 2)에 10분 절이고, 알배기·상추는 씻어 물기를 털어요.",
-   "사태는 젓가락이 쑥 들어가면 건져 한 김 식힌 뒤 얇게 썰어 쌈 채소·양파절임과 함께 내요."
-  ],
-  "tip": "사태는 결 반대로 얇게 썰어야 부드러워요. 삶은 육수는 기름만 걷어 두면 다음 날 국물 요리에 한두 국자 넣어 감칠맛을 내기 좋아요.",
-  "dietRecipe": "삶은 사태 중 기름기 적은 살코기만 5~6점 얇게 썰어 알배기·상추에 싸고, 양파절임은 살짝만 묻혀요. 쌈 채소는 넉넉히 챙기면 포만감이 좋아요."
- },
- {
-  "id": "m1227l",
-  "date": "12/27",
-  "day": "일",
-  "meal": "점심",
-  "week": 2,
-  "time": "약 20분",
-  "dietTime": null,
-  "family": "한우 소고기뭇국 · 남은 수육 곁들이기",
-  "tags": [
-   "국거리한우",
-   "무",
-   "양파",
-   "두부",
-   "돼지사태"
-  ],
-  "diet": null,
-  "ing": [
-   [
-    "국거리한우",
-    "200g"
-   ],
-   [
-    "무",
-    "200g"
-   ],
-   [
-    "양파",
-    "1/2개"
-   ],
-   [
-    "두부",
-    "1/2모"
-   ],
-   [
-    "남은 수육",
-    "1접시"
-   ]
-  ],
-  "sauceTitle": "뭇국 간 · 황금비율",
-  "ratio": [
-   "물 1L : 간장 2 : 다진마늘 1 (큰술)",
-   "참기름 1큰술 · 소금 1/2작은술 · 후추",
-   "※ 남은 수육 — 찜기에 3분 또는 전자레인지 2분 데우기"
-  ],
-  "steps": [
-   "냄비에 참기름 1큰술 + 고기 + 무(0.5cm)를 넣고 3분 볶아요.",
-   "물 1L를 붓고 센 불 10분, 거품을 걷어요.",
-   "간장·다진마늘·소금으로 간하고 양파·깍둑 썬 두부를 넣어 3분 더 끓여요.",
-   "남은 수육은 찜기에 3분(또는 전자레인지 2분) 데워 뭇국과 함께 곁들여요."
-  ],
-  "tip": "고기와 무를 먼저 볶아야 국물이 진해요. 간장은 마지막에 넣어야 고기 향이 살아요. 수육은 간이 배어 있어 그대로 데워 내면 돼요.",
-  "dietRecipe": null
- },
- {
-  "id": "m1227d",
-  "date": "12/27",
-  "day": "일",
-  "meal": "저녁",
-  "week": 2,
-  "time": "약 15분",
-  "dietTime": "3분",
-  "family": "냉장고 비우기 만두전골",
-  "tags": [
-   "만두",
-   "두부",
-   "알배기",
-   "양배추",
-   "양파",
-   "무"
-  ],
-  "diet": "단백질 쉐이크",
-  "ing": [
-   [
-    "만두",
-    "12개"
-   ],
-   [
-    "두부",
-    "1/2모"
-   ],
-   [
-    "알배기",
-    "4장"
-   ],
-   [
-    "양배추",
-    "3장"
-   ],
-   [
-    "양파",
-    "1/2개"
-   ],
-   [
-    "무",
-    "100g"
-   ]
-  ],
-  "sauceTitle": "전골 양념 · 황금비율",
-  "ratio": [
-   "고춧가루 2 : 간장 2 : 다진마늘 1 : 설탕 0.5 (큰술)",
-   "물 700ml · 맑게 먹을 땐 고춧가루 빼고 국간장 1.5큰술",
-   "※ 마지막에 참기름 1작은술 · 후추"
-  ],
-  "steps": [
-   "무는 0.5cm로 얇게 썰고 양배추·알배기·양파는 한입 크기, 두부는 1cm로 썰어요.",
-   "냄비 바닥에 무 → 양배추 → 알배기 → 양파 → 두부 순으로 깔고 만두 12개를 위에 올려요.",
-   "양념(고춧가루 2·간장 2·다진마늘 1·설탕 0.5)을 물 700ml에 풀어 붓고 뚜껑 덮어 중불 10분 보글보글 끓여요.",
-   "만두 속이 투명해지면 참기름·후추로 마무리해요. 국물이 졸면 물을 조금 더 넣어요."
-  ],
-  "tip": "채소를 바닥에 깔아야 눌어붙지 않고 단맛이 국물에 배요. 맑은 국물을 원하면 고춧가루를 빼고 국간장만 넣어요.",
-  "dietRecipe": "쉐이크 1회(물 300ml). 전골은 만두 2개와 두부·채소만 건져 먹고 국물은 조금만 곁들여요."
  }
 ];
 
@@ -1621,6 +1672,11 @@ const usage = {};
 MEALS.forEach(m => { (m.tags || []).forEach(t => { usage[t] = (usage[t] || 0) + 1; }); });
 
 function detailsHTML(m){
+  if (m.planned){
+    return '<div class="details">' +
+      '<div class="sec"><h4>예정 메뉴</h4><p class="plan-note">' + esc(m.note) + '</p></div>' +
+    '</div>';
+  }
   const ing = m.ing.map(([n,a]) =>
     '<li><span class="n">' + esc(n) + '</span><span class="a">' + esc(a) + '</span></li>'
   ).join('');
@@ -1649,7 +1705,7 @@ function detailsHTML(m){
 
 function cardHTML(m){
   const done = readFlag(mealKey(m.id));
-  const chips = m.tags.map(t => '<span class="chip">' + esc(t) + '</span>').join('');
+  const chips = (m.tags || []).map(t => '<span class="chip">' + esc(t) + '</span>').join('');
   return '' +
   '<article class="card' + (done ? ' done' : '') + '" data-card="' + m.id + '">' +
     '<div class="card-row">' +
@@ -1661,7 +1717,8 @@ function cardHTML(m){
         '</div>' +
         '<h3>' + esc(m.family) + '</h3>' +
         '<div class="chips">' + chips + '</div>' +
-        (m.diet ? '<span class="badge">🥗 혜경 님 · ' + esc(m.diet) + '</span>' : '') +
+        (m.planned ? '<span class="plan-tag">📅 예정</span>' :
+          (m.diet ? '<span class="badge">🥗 혜경 님 · ' + esc(m.diet) + '</span>' : '')) +
       '</button>' +
       '<button class="check" type="button" data-check="' + m.id + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(m.date + ' ' + m.meal + ' 완료 표시') + '">' + CHECK_SVG + '</button>' +
     '</div>' +
@@ -1670,9 +1727,6 @@ function cardHTML(m){
 }
 
 function renderLists(){
-  const w1 = MEALS.filter(m => m.week === 1);
-  const w2 = MEALS.filter(m => m.week === 2);
-
   const build = (meals) => {
     let html = '';
     let lastDay = null;
@@ -1690,8 +1744,10 @@ function renderLists(){
     return html;
   };
 
-  document.getElementById('list-w1').innerHTML = build(w1);
-  document.getElementById('list-w2').innerHTML = build(w2);
+  [1, 2, 3].forEach(w => {
+    const el = document.getElementById('list-w' + w);
+    if (el) el.innerHTML = build(MEALS.filter(m => m.week === w));
+  });
 }
 
 function renderPantry(){
@@ -1749,10 +1805,10 @@ function selectTab(panelId){
   document.querySelectorAll('.tab').forEach(t => {
     t.setAttribute('aria-selected', t.dataset.panel === panelId ? 'true' : 'false');
   });
-  ['panel-w1', 'panel-w2', 'panel-pantry'].forEach(id => {
-    document.getElementById(id).classList.toggle('hidden', id !== panelId);
+  document.querySelectorAll('[role="tabpanel"]').forEach(p => {
+    p.classList.toggle('hidden', p.id !== panelId);
   });
-  try { sessionStorage.setItem('mp_tab', panelId); } catch (e) {}
+  try { sessionStorage.setItem('mp_tab_v2', panelId); } catch (e) {}
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1793,7 +1849,7 @@ renderPantry();
 updateProgress();
 
 try {
-  const savedTab = sessionStorage.getItem('mp_tab');
+  const savedTab = sessionStorage.getItem('mp_tab_v2');
   if (savedTab && document.getElementById(savedTab)) selectTab(savedTab);
 } catch (e) {}
 </script>
